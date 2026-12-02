@@ -1,0 +1,9 @@
+-- Individuell als Measures in Power BI anlegen; Tabelle: Sales
+Umsatz = SUMX(Sales, ROUND(Sales[quantity] * Sales[unit_price_cents] * (10000 - Sales[discount_bps]) / 10000, 0) / 100)
+Kosten = SUMX(Sales, Sales[quantity] * Sales[unit_cost_cents] / 100)
+Deckungsbeitrag = [Umsatz] - [Kosten]
+Marge = DIVIDE([Deckungsbeitrag], [Umsatz])
+Bestellungen = DISTINCTCOUNT(Sales[order_id])
+Kunden = DISTINCTCOUNT(Sales[customer_id])
+Umsatz Vorjahr = CALCULATE([Umsatz], SAMEPERIODLASTYEAR('Calendar'[Date]))
+Umsatz Wachstum YoY = DIVIDE([Umsatz] - [Umsatz Vorjahr], [Umsatz Vorjahr])
